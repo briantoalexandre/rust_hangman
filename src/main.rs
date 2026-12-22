@@ -31,7 +31,6 @@ fn get_choice_number_of_words(matrice: Vec<Vec<&str>>) -> Vec<&str>{
 
     return loop {
         let mut user_input_original = String::new();
-
         input_with_context(&String::from(context.as_str()), &mut user_input_original);
         
         match user_input_original.trim().parse() {
@@ -50,13 +49,11 @@ fn start_game(list: Vec<&str>) {
     let mut rng = rand::rng();    
     let mut chance: i32 = 0;
     let mut found_letters: Vec<char> = Vec::new();
-
     let chosen_word: &str = *list.choose(&mut rng).unwrap_or(&DEFALUT_WORD);
     let mut hidden_word: String = "_ ".repeat(chosen_word.len()*2)[..chosen_word.len()*2 - 1].to_string();
 
     print_n_flush(&format!("{}The word was {}\nYou won in {} tries", SPACING, chosen_word, loop {
         let mut user_input_original = String::new();
-        //let hidden_word = current_state_of_word.get(current_state_of_word.len() - 1).unwrap();
         let concat = format!("{}tries : {}\n{}\n{}", SPACING, chance, hidden_word, CONTEXT2);
         input_with_context(&String::from(concat), &mut user_input_original);
         
@@ -65,23 +62,22 @@ fn start_game(list: Vec<&str>) {
             if found_letters.contains(&char_input) {
                 continue
             }
+
             found_letters.push(char_input);
             let indices: Vec<usize> = chosen_word.match_indices(char_input).map(|(x,_)| x*2).collect();
             if indices.is_empty() {
                 chance += 1;
                 continue
             }
+
             let mut temp_characters: Vec<char> = hidden_word.chars().collect();
-            
             for i in indices {
                 temp_characters[i] = char_input;
             }
-            hidden_word = temp_characters.into_iter().collect::<String>();
             
+            hidden_word = temp_characters.into_iter().collect::<String>();
             if &hidden_word.replace(" ", "") == &chosen_word {
-                
                 break chance
-                
             }
         }
         
@@ -101,9 +97,4 @@ fn main() {
 
     let difficulty: Vec<&str> = get_choice_number_of_words(matrice_words);
     start_game(difficulty);
-
-
-
-    
-    
 }
